@@ -1,1 +1,1 @@
-{"version":2,"defects":{"day1Test::testPart1Sample":8,"day1Test::testPart1":8,"day1Test::testPart2Sample":8,"day1Test::testPart2":8},"times":{"Day1Test::testPart1Sample":0,"Day1Test::testPart1":0,"Day1Test::testPart2Sample":0,"Day1Test::testPart2":0}}
+{"version":2,"defects":{"day1Test::testPart1Sample":8,"day1Test::testPart1":8,"day1Test::testPart2Sample":8,"day1Test::testPart2":8},"times":{"Day1Test::testPart1Sample":0.001,"Day1Test::testPart1":0.001,"Day1Test::testPart2Sample":0.001,"Day1Test::testPart2":0.001}}
