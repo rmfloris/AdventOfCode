@@ -1,0 +1,23 @@
+services:
+    phpunit:
+        build:
+            context: .
+            dockerfile: docker/phpunit/Dockerfile
+        container_name: AdventOfCode
+        volumes:
+            - .:/app
+            - ./vendor:/app/vendor
+        tty: true
+        command:
+            - "sh"
+            - "-c"
+            - |
+                if [ -f composer.json ]; then
+                  if [ ! -f vendor/autoload.php ] || [ composer.lock -nt vendor/autoload.php ]; then
+                    composer install --no-interaction --prefer-dist
+                  fi
+                fi
+                exec tail -f /dev/null
+
+volumes:
+    vendor:

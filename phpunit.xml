@@ -1,0 +1,20 @@
+<phpunit 
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
+        bootstrap="tests/bootstrap.php" 
+        testdox="true"
+        colors="true" 
+        displayDetailsOnTestsThatTriggerDeprecations="true"
+        displayDetailsOnTestsThatTriggerWarnings="true"
+        >
+
+  <php>
+    <ini name="memory_limit" value="512M" />
+  </php>
+
+  <testsuites>
+    <testsuite name="Advent of Code">
+      <directory suffix="Test.php">src/*/tests/</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>
