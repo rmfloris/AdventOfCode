@@ -31,6 +31,7 @@ FILES_TO_COPY=(
     "Day.php.skeleton:day${DAY}:day${DAY}.php"
     "dayTest.php.skeleton:tests/Day${DAY}:day${DAY}Test.php"
     "input.sample.txt:input/sample:day${DAY}.txt"
+    "input.sample.txt:input:day${DAY}.txt"
 )
 
 for file_info in "${FILES_TO_COPY[@]}"; do
