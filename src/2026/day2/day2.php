@@ -8,53 +8,73 @@ class Day2 extends Day {
     private int $currentPosition = 0;
     private string $waypoints = "roygbv";
     private int $steps = 0;
-    private string $instructions;
+    private array $distanceMatrix = [];
+    private array $queue = [];
 
     public function part1(): int {
-        // $this->debug = true;
-        /**
-         * loop through instructions (each)
-         * Find next position
-         * 
-         */
-        $this->instructions = $this->inputData[0];
-        $this->printOut("instructions", $this->instructions);
-        foreach(str_split($this->instructions) as $next) {
-            $this->calculateSteps($next);
+        foreach(str_split($this->inputData[0]) as $next) {
+            $this->steps += $this->calculateSteps($next);
         }
         return $this->steps;
     }
 
     public function part2(): int {
-        return 1;
+        $this->queue = str_split($this->inputData[0]);
+        $this->calculateDistanceMatrix();
+
+        $this->currentPosition = 0;
+        while(count($this->queue) > 0) {
+            $this->steps += $this->findBestOption();
+        }
+        return $this->steps;
     }
 
     private function calculateSteps(string $nextPos, bool $loop = false) {
-        $this->printOut("------", "-------");
-        $this->printOut("nextPos", $nextPos);
-        $this->printOut("currentPosition", $this->currentPosition);
+        $distance = 0;
         if($nextPos === $this->waypoints[$this->currentPosition] && !$loop) {
-            $this->printOut("nextPos", $nextPos);
-            $this->printOut("check", $this->waypoints[$this->currentPosition]);
-            $this->steps += 6;
-            $this->printOut("steps 1", $this->steps);
-            return;
+            $distance += 6;
+            return $distance;
         }
 
         $foundPosition = strpos($this->waypoints, $nextPos, $this->currentPosition);
 
-        $this->printOut("foundPosition", $foundPosition);
-
         if($foundPosition === false) {
-            $this->printOut("calc", strlen($this->waypoints) - $this->currentPosition);
-            $this->steps += strlen($this->waypoints) - $this->currentPosition;
+            $distance += strlen($this->waypoints) - $this->currentPosition;
             $this->currentPosition = 0;
-            $this->calculateSteps($nextPos, true);
+            $distance += $this->calculateSteps($nextPos, true);
         } else {
-            $this->steps += $foundPosition - $this->currentPosition;
+            $distance += $foundPosition - $this->currentPosition;
             $this->currentPosition = $foundPosition;
         }
-        $this->printOut("steps", $this->steps);
+
+        return $distance;
     }
-    
+
+    private function calculateDistanceMatrix() {
+        foreach(str_split($this->waypoints) as $key => $start) {
+            foreach(str_split($this->waypoints) as $destination) {
+
+                $this->currentPosition = $key;
+                $distance = $this->calculateSteps($destination);
+                $this->distanceMatrix[$start][$destination] = $distance;
+            }
+        }
+    }
+
+    private function findBestOption() {
+        $point = $this->waypoints[$this->currentPosition];
+        $options = $this->distanceMatrix[$point];
+        arsort($options);
+
+        foreach($options as $option => $distance) {
+            $key = array_find_key($this->queue, fn(string $v) => $v === $option );
+            
+            if($key !== null) {
+                $this->currentPosition = ($this->currentPosition + $distance) % 6;
+                unset($this->queue[$key]);    
+                return $distance;
+            }
+        }
+        return 0;
+    }
 }

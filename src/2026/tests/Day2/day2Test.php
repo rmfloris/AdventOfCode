@@ -25,13 +25,12 @@ final class Day2Test extends TestCase
 
     public function testPart2Sample(): void
     {
-        $this->markTestIncomplete("To be done");
-        // $this->assertSame(-1, $this->sampleDay->part2());
+        $this->assertSame(25, $this->sampleDay->part2());
     }
 
     public function testPart2(): void
     {
-        $this->markTestIncomplete("To be done");
-        // $this->assertSame(-1, $this->day->part2());
+        
+        $this->assertSame(5833, $this->day->part2());
     }
 }
