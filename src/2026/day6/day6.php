@@ -14,15 +14,74 @@ class Day6 extends Day
 
     public function part1(): int
     {
-        /**
-         * V load the data
-         * V process each line
-         * V split each line based on ','  6-9,8
-         * V Add to a set to get a unique list of numbers and their neighbours
-         * - plot a grid
-         */
 
+        $this->parseData();
+        $this->size = sqrt(count($this->connection));
+        $this->map = new Map();
+        $this->map->createMapWithValue($this->size, $this->size, 0);
+
+        $this->fillGrid();
+        $mid = intdiv($this->size - 1, 2);
+
+        return $this->map->getPointValue($mid, $mid);
+    }
+
+    public function part2(): int
+    {
         $this->debug = true;
+        $this->parseData();
+        $this->size = sqrt(count($this->connection));
+        $this->map = new Map();
+        $this->map->createMapWithValue($this->size, $this->size, 0);
+
+        $this->fillGrid();
+
+        $orientations = [
+            [[1, 0], [0, 1]], // current
+            [[0, -1], [1, 0]], // rotate 90
+            [[-1, 0], [0, -1]], // rotate 180
+            [[0, 1], [-1, 0]], // rotate 270
+            [[-1, 0], [0, 1]], // swap first axis
+            [[1, 0], [0, -1]], // swap second axis
+            [[0, 1], [1, 0]], // swap axis against diagional
+            [[0, -1], [-1, 0]], // swap axis against other diagional
+        ];
+
+        $p1p2Vector = [2, -1];
+        $p1p3Vector = [0, 1];
+        $p2p3Vector = [-2, 2];
+
+        $targetp1p2Vector = [1, -2];
+        $targetp1p3Vector = [-1, 0];
+        $targetp2p3Vector = [-2, 2];
+
+
+        // foreach($orientations as $move) {
+        //     $newp1 =  
+        // }
+
+        // check ID 2026
+
+        $this->printOut("coords 1", $this->map->getPointForValue(1));
+        $this->printOut("coords 2", $this->map->getPointForValue(2));
+        $this->printOut("coords 3", $this->map->getPointForValue(3));
+        $this->printOut("coords 2026", $this->map->getPointForValue(2026));
+
+        return 1;
+    }
+
+    private function calc($cur, $move)
+    {
+        return [
+            $cur[0] * $move[0][0] + $cur[1] * $move[0][1],
+            $cur[0] * $move[1][0] + $cur[1] * $move[1][1]
+        ];
+    }
+
+
+
+    private function parseData()
+    {
         for ($i = 0; $i < count($this->inputData); $i++) {
             [$id, $rest] = explode("-", $this->inputData[$i]);
 
@@ -31,20 +90,6 @@ class Day6 extends Day
                 $this->add($other, $id);
             }
         }
-
-        $this->size = sqrt(count($this->connection));
-
-        $this->map = new Map();
-        $this->map->createMapWithValue($this->size, $this->size, 0);
-
-
-        $this->fillGrid();
-        $mid = intdiv($this->size - 1, 2);
-
-        // $this->map->printMap();
-
-
-        return $this->map->getPointValue($mid, $mid);
     }
 
     private function fillGrid()
@@ -62,13 +107,7 @@ class Day6 extends Day
         }
 
         for ($row = 1; $row < $this->size; $row++) {
-            // $this->printOut("row", $row);
             for ($c = 0; $c < $this->size; $c++) {
-                // $this->printOut("col", $c);
-                // $this->printOut("prevRow", $row - 1);
-                // $this->printOut("prevPoint", $this->map->getPointValue($row - 1, $c));
-                // $this->printOut("nextPoint", array_key_first($this->getUnplaced($this->map->getPointValue($row - 1, $c))));
-
                 $this->placeOnGrid(
                     $row,
                     $c,
@@ -94,16 +133,9 @@ class Day6 extends Day
         $this->placed[$value] = true;
     }
 
-
-
     private function add(int $a, int $b)
     {
         $this->connection[$a] ??= [];
         $this->connection[$a][$b] = true;
-    }
-
-    public function part2(): int
-    {
-        return 1;
     }
 }

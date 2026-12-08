@@ -23,19 +23,16 @@ final class Day6Test extends TestCase
 
     public function testPart1(): void
     {
-        $this->markTestIncomplete("To be done");
         $this->assertSame(1072, $this->day->part1());
     }
 
     public function testPart2Sample(): void
     {
-        $this->markTestIncomplete("To be done");
-        // $this->assertSame(-1, $this->sampleDay->part2());
+        $this->assertSame("12,22", $this->sampleDay->part2());
     }
 
     public function testPart2(): void
     {
-        $this->markTestIncomplete("To be done");
-        // $this->assertSame(-1, $this->day->part2());
+        $this->assertSame("31,38", $this->day->part2());
     }
 }

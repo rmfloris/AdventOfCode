@@ -6,7 +6,6 @@ use InvalidArgumentException;
 
 class Map
 {
-
     private array $map = [];
 
     public function createMap(int $rows, int $columns): void
@@ -42,25 +41,25 @@ class Map
 
     public function isInvalidCoordinate(int $row, int $column): bool
     {
-        return !$this->isValidRow($row) || !isset($this->map[$row][$column]);
+        return !$this->isValidCoordinate($row, $column);
     }
 
     public function isValidCoordinate(int $row, int $column): bool
     {
-        return !$this->isInvalidCoordinate($row, $column);
+        return isset($this->map[$row]) && array_key_exists($column, $this->map[$row]);
     }
 
-    public function isValidRow($row)
+    public function isValidRow(int $row)
     {
         return isset($this->map[$row]);
     }
 
-    public function isInValidRow($row)
+    public function isInValidRow(int $row)
     {
         return !isset($this->map[$row]);
     }
 
-    public function getRow($row)
+    public function getRow(int $row)
     {
         if (!$this->isValidRow($row)) {
             throw new InvalidArgumentException("Row index out of bounds");
@@ -68,10 +67,10 @@ class Map
         return $this->map[$row];
     }
 
-    public function getColumn($inputColumn)
+    public function getColumn(int $inputColumn)
     {
         $column = [];
-        foreach ($this->map as $row) {
+        foreach ($this->map as $y => $row) {
             if (!isset($row[$inputColumn])) {
                 throw new InvalidArgumentException("Column index out of bounds");
             }
@@ -92,5 +91,18 @@ class Map
                 return $value === null ? '.' : $value;
             }, $row)) . "\n";
         }
+    }
+
+    public function getPointForValue(int|string $value): ?array
+    {
+        foreach ($this->map as $y => $row) {
+            $x = array_search($value, $row, true);
+
+            if ($x !== false) {
+                return ['x' => $x, 'y' => $y];
+            }
+        }
+
+        return null;
     }
 }
