@@ -11,44 +11,16 @@ class Day7 extends Day
 
     public function part1(): string
     {
-        /**
-         * parse the data
-         * Each line should be a line in a queue
-         * each instruction can be:
-         *  1. set a point
-         *  2. calculate relative of point and set a point
-         *  3. calculate between and set a point
-         *  4. is a SHOVEL
-         * 
-         * For each instruction, check if the needed point(s) are known. 
-         *   if SHOVEL, check if known points, 
-         *      if not, add to the end of queue
-         *   If not, add the instruction towards the end of queue
-         *   if known, calculate and add.
-         * 
-         */
-
-        $this->debug = true;
-        // $this->printOut("input", $this->inputData);
-
         $queue = new Queue;
 
         foreach ($this->inputData as $instruction) {
             $queue->insert($instruction);
         }
-        $this->printOut("queue", $queue->queueSize());
 
-        /**
-         * while loop is until empty. Or SHOVEL is a break
-         */
-
-        // $i = 0;
         while ($queue->isNotEmpty()) {
             $instruction = $queue->shift();
 
             ["type" => $type, "matches" => $matches] = $this->getInstruction((string) $instruction);
-            // $this->printOut("type", $type);
-            // $this->printOut("matches", $matches);
 
             $success = match ($type) {
 
@@ -65,27 +37,12 @@ class Day7 extends Day
             if ($matches["point1"] === "SHOVEL") {
                 return implode(",", $this->points["SHOVEL"]);
             }
-            // $i++;
-            // if ($i > 20) break;
-            /**
-             * if point -> setPoint
-             * if relative
-             *  -> check A if present
-             *    -> calculate
-             *       -> setPoint
-             *  -> not present, back to queue
-             * if between
-             *  -> check A & B if present
-             *    -> calculate
-             *       -> setPoint
-             *  -> not present, back to queue
-             * if pointOfOrigin = SHOVEL -> calcute and break
-             */
         }
-        $this->printOut("points", $this->points);
+        return 1;
+    }
 
-
-
+    public function part2(): string
+    {
         return 1;
     }
 
@@ -96,14 +53,9 @@ class Day7 extends Day
         ["x" => $xA, "y" => $yA] = $this->getCoordsFromPoint($pointA);
         ["x" => $xB, "y" => $yB] = $this->getCoordsFromPoint($pointB);
 
-        // $this->printOut("A", $xA . "-" . $yA);
-        // $this->printOut("B", $xB . "-" . $yB);
-
         $newX = min($xA, $xB) + (abs($xA - $xB) / 2);
         $newY = min($yA, $yB) + (abs($yA - $yB) / 2);
 
-        // $this->printOut("newX", $newX);
-        // $this->printOut("newY", $newY);
         return $this->setPoint($point, $newX, $newY);
     }
 
@@ -155,10 +107,5 @@ class Day7 extends Day
                 ];
             }
         }
-    }
-
-    public function part2(): string
-    {
-        return 1;
     }
 }
