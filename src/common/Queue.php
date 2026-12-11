@@ -1,11 +1,14 @@
 <?php
+
 namespace common;
 
-class Queue {
+class Queue
+{
     /** @var array<mixed> */
     private $queue;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->queue = [];
     }
 
@@ -15,13 +18,14 @@ class Queue {
      * The options that need to the added to the queue.
      * @param int $value [optional]
      * used to sort the entries in the queue.
-    */
-    public function insert($option, ?int $value = NULL) {
+     */
+    public function insert(mixed $option, ?int $value = NULL)
+    {
         array_push($this->queue, [
-            "option"=>$option, 
-            "value"=>$value
+            "option" => $option,
+            "value" => $value
         ]);
-        if($value !== NULL) {
+        if ($value !== NULL) {
             // echo "<hr>";
             // echo "sorting";
             // sort($this->queue);
@@ -36,7 +40,8 @@ class Queue {
      * Picks the last entry in the queue and returns its input as an array.
      * @return array<mixed>
      */
-    public function pop(): array|NULL {
+    public function pop(): mixed
+    {
         if ($this->isNotEmpty()) {
             return array_pop($this->queue)['option'];
         }
@@ -48,29 +53,34 @@ class Queue {
      * @return array<mixed>
      */
 
-    public function shift(): array|NULL {
+    public function shift(): mixed
+    {
         if ($this->isNotEmpty()) {
             return array_shift($this->queue)['option'];
         }
         return null;
     }
 
-    public function isNotEmpty(): bool {
+    public function isNotEmpty(): bool
+    {
         return !empty($this->queue);
     }
 
-    public function isEmpty():bool {
+    public function isEmpty(): bool
+    {
         return empty($this->queue);
     }
 
-    public function queueSize():int {
+    public function queueSize(): int
+    {
         return count($this->queue);
     }
 
     /**
      * @return array<mixed>
      */
-    public function show(): array {
+    public function show(): array
+    {
         return ($this->queue);
     }
 }
