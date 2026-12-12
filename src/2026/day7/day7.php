@@ -43,12 +43,61 @@ class Day7 extends Day
 
     public function part2(): string
     {
-        return 1;
+        $constraints = [];
+        foreach ($this->inputData as $instruction) {
+            $constraints[] = $this->getInstruction((string) $instruction);
+        }
+        $this->points = [];
+
+        do {
+            $progress = false;
+
+            foreach ($constraints as $constraint) {
+                foreach ($this->deduce($constraint) as $label => [$x, $y]) {
+                    $this->setPoint($label, $x, $y);
+                    $progress = true;
+                }
+            }
+        } while ($progress && !$this->isKnownPoint('X'));
+
+        if (!$this->isKnownPoint('X')) {
+            return 'X not resolved';
+        }
+
+        return implode(',', $this->points['X']);
+    }
+
+    private function deduce(array $instruction)
+    {
+        ["type" => $type, "matches" => $matches] = $instruction;
+
+        switch ($type) {
+            case "point":
+                if ($this->isKnownPoint($matches['point1'])) return [];
+                return [$matches['point1'] => [(int) $matches["x"], (int) $matches["y"]]];
+            case "relative":
+                $pointA = $this->getCoordsFromPoint($matches["point1"]);
+                $pointB = $this->getCoordsFromPoint($matches["point2"]);
+
+                if ($pointA === [] && $pointB !== []) return [$matches['point1'] => [(int) $pointB["x"] + $matches["dx"], (int) $pointB["y"] + $matches["dy"]]];
+                if ($pointA !== [] && $pointB === []) return [$matches['point2'] => [(int) $pointA["x"] - $matches["dx"], (int) $pointA["y"] - $matches["dy"]]];
+                return [];
+            case "between":
+                $pA = $this->getCoordsFromPoint($matches["point1"]);
+                $pB = $this->getCoordsFromPoint($matches["point2"]);
+                $pC = $this->getCoordsFromPoint($matches["point3"]);
+
+                if ($pA === [] && $pB !== [] && $pC !== []) return [$matches["point1"] => [(int) intdiv($pB["x"] + $pC["x"], 2), (int) intdiv($pB["y"] + $pC["y"], 2)]];
+                if ($pA !== [] && $pB === [] && $pC !== []) return [$matches["point2"] => [2 * $pA['x'] - $pC['x'], 2 * $pA['y'] - $pC['y']]];
+                if ($pA !== [] && $pB !== [] && $pC === []) return [$matches["point3"] => [2 * $pA['x'] - $pB['x'], 2 * $pA['y'] - $pB['y']]];
+
+                return [];
+        }
     }
 
     private function calculateBetweenPoints(string $point, string $pointA, string $pointB)
     {
-        if (!$this->isKnownPoint($pointA) | !$this->isKnownPoint($pointB)) return false;
+        if (!$this->isKnownPoint($pointA) || !$this->isKnownPoint($pointB)) return false;
 
         ["x" => $xA, "y" => $yA] = $this->getCoordsFromPoint($pointA);
         ["x" => $xB, "y" => $yB] = $this->getCoordsFromPoint($pointB);
